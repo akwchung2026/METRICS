@@ -1,0 +1,10 @@
+{
+  "direct.py": "4dc63c0ed37de41a2a62b5543c938421d0cfc3e83b7838d7e2a5ac301c2bfe46",
+  "kerr.py": "0da537b74d592719cd58c74bd7b76b49395b129e392c29237a7e36f0e3d6818c",
+  "curvature.py": "2ac169ae130ac64108cfd3efb9d1ead154aff3a3f78d7694e383f46939f99c74",
+  "eigenfunction.py": "ac0acec9e1c40c25d8744ea59ddcd4780f18ca2f76aaad7aab6d3b210c68066f",
+  "teuk.py": "5f04a4cf70b316915da394af31da06d1a64daab3ef55ff1e3d69c514d5368ee5",
+  "data/m2p0_a950_N32K8.npz": "c5f3f380dc80ef88ee7c498b6cc1b4392ecfdfff7f898ce2d50b0f66ad3e478b",
+  "data/m2p1_a950_N32K8.npz": "ec3b778828be54103c1f1e71f27a2273a14b15539bb5409160e11034b2a383ed",
+  "original_zip": "95f3c1b8741482160dbbceae311b8a7e390f3c7f4dfd38debffaa99841e36003"
+}

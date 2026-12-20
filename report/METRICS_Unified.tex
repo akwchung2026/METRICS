@@ -1,0 +1,586 @@
+% Build twice with XeLaTeX. This document needs no external figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=21mm,headheight=24pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,mathtools,unicode-math}
+\setmainfont{Latin Modern Roman}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{Latin Modern Sans}}
+\setmonofont{Latin Modern Mono}[Scale=0.93]
+\setmathfont{Latin Modern Math}\AtBeginDocument{\renewcommand{\Box}{\mdlgwhtsquare}}
+\usepackage{booktabs,tabularx,array,graphicx,xcolor,fancyhdr,enumitem}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{132F40}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A74725}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{rulegrey}{HTML}{B7CBCD}
+\definecolor{muted}{HTML}{455E69}
+\definecolor{body}{HTML}{172932}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Unified METRICS | Kerr perturbations in RW and harmonic gauges},pdfauthor={Numerical methods report},bookmarksopen=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.3pt plus .5pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\setlist{nosep,leftmargin=1.38em,itemsep=3pt,topsep=2pt}
+\renewcommand{\labelitemi}{\textcolor{sea}{\small\textbullet}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4.2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thd}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\emphx}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\fontsize{12.3}{14.8}\selectfont #1\par}\nobreak\vspace{-2pt}}
+\newcommand{\boxnote}[2]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\raggedright\small\sffamily\color{ink}\textbf{\color{sea}#1}\quad #2}}\par\endgroup}
+\newcommand{\subt}[1]{\par{\sffamily\color{muted}\small #1\par}}
+\newcommand{\cit}[1]{{\small\sffamily\color{sea}[#1]}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\refrow}[3]{\par\noindent\begin{minipage}[t]{.065\linewidth}\thd{[#1]}\end{minipage}\begin{minipage}[t]{.93\linewidth}\raggedright #2\\[-1pt]{\small\color{muted}#3}\end{minipage}\par}
+\newcommand{\pagen}[3]{\clearpage\phantomsection\pdfbookmark[1]{#3}{s#1}\label{s#1}\renewcommand{\sectionmarkname}{#2}\noindent{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{rust}#1\quad /\quad \MakeUppercase{#2}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{2pt}}
+\newcommand{\pg}[1]{\hyperref[s#1]{p.\,\pageref*{s#1}}}
+\newcommand{\sectionmarkname}{Decision}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{ink}METRICS\quad\textcolor{sea}{/}\quad RW + HARMONIC GAUGES}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\sectionmarkname}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Kerr metric eigenfunctions\quad\textcolor{sea}{/}\quad 15 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{ink}\hyperref[top]{METRICS}\quad /\quad \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .5pt\hfill}}
+\newcommand{\scri}{\mathscr{I}^{+}}
+\newcommand{\hor}{\mathcal H^{+}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\QQ}{\mathcal{Q}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Om}{\Omega}
+\newcommand{\bgn}{\bar\nabla}
+\newcommand{\bg}{\bar g}
+\newcommand{\bx}{\bar\Box}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ee}{\epsilon}
+\newcommand{\sm}{\small}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\aaK}{a_{\scriptscriptstyle K}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\st}{\star}
+\raggedbottom
+\linespread{1.065}
+\newcommand{\tabnote}[1]{\par{\small\color{muted}#1\par}}
+\makeatletter\let\tablefile\@@input\makeatother
+\newcommand{\tb}[3]{\par\begingroup\centering\small\renewcommand{\arraystretch}{1.32}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule\tablefile #3.tex \bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\dw}{|\Delta\omega|}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\mhoh}{\mathsf H}
+\newcommand{\dR}{d_{\rm rad}}
+\newcommand{\dS}{d_{\rm ang}}
+\newcommand{\dT}{d_{\rm 2D}}
+\newcommand{\ga}{\tilde\phi}
+\newcommand{\sigt}{\sin\theta}
+\newcommand{\kg}{\mathcal K}
+\newcommand{\cp}[1]{\par\begin{center}\includegraphics[width=.98\linewidth]{#1.pdf}\end{center}\vspace{-5pt}}
+
+\newcommand{\xt}{\tilde\phi}
+\newcommand{\pn}{\mathcal P}
+\newcommand{\Dx}{\mathcal D}
+\newcommand{\Kn}{\mathcal K}
+\newcommand{\sfactor}{\sin^2\theta}
+\newcommand{\etab}{\end{tabular*}\par\endgroup}
+\newcommand{\btab}[1]{\par\begingroup\small\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\vs}{\vspace{1pt}}
+\newcommand{\roundnote}{\textcolor{rust}{\sffamily\bfseries Scope}\quad}
+\begin{document}
+\color{body}
+\pdfbookmark[0]{Implementation and benchmark}{decision}\label{top}
+\renewcommand{\sectionmarkname}{Technical report}
+{\sffamily\bfseries\color{rust}\small GENERAL RELATIVITY\quad /\quad NUMERICAL METHODS\quad /\quad 01\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont\color{ink}Unified METRICS for Kerr\par}
+\vspace{3pt}
+{\sffamily\fontsize{15}{19}\selectfont\color{sea}Regge--Wheeler and harmonic gauges on one slicing\par}
+\vspace{7pt}
+
+The two solvers determine a complex frequency and a metric eigenfunction independently. The new Regge--Wheeler (RW) solver expands six functions in a hyperboloidal chart and retains all ten Einstein equations. The harmonic solver keeps the previous ten-component wave operator. Both use the same compact radius and the same upper angular multipole for their independent fields.
+
+\topic{One benchmark, two new metric solves}
+For $(n,\ell,m)=(0,2,2)$ at $a/M=0.95$, both RW solves started from a rounded frequency and a fixed-frequency linear problem. Neither required a previously computed metric. The harmonic entries below are archived solutions at exactly the same physical truncation, $(N_y,N_\chi)=(32,15)$, with $\ell_{\max}=17$. The separated reference was computed independently.
+
+\btab{lrrr}
+\thd{Calculation}&\thd{Re $M\omega$}&\thd{Im $M\omega$}&\thd{Off-grid $\epsilon_G$}\\\midrule
+RW, polar-led&0.746320002609&$-0.053149017452$&$4.74\times10^{-6}$\\
+RW, axial-led&0.746320001249&$-0.053149011861$&$8.86\times10^{-6}$\\
+Harmonic, polar-led&0.746319997863&$-0.053149010831$&$1.87\times10^{-6}$\\
+Harmonic, axial-led&0.746319998575&$-0.053149008108$&$2.46\times10^{-6}$\\
+Teukolsky series&0.746319998717&$-0.053149008046$&---\\\bottomrule
+\etab
+\tabnote{Digits identify the computations. No truncation uncertainty has been inferred from one grid. The norm on \pg{13} uses the full Einstein tensor and the metric in the same scaled ingoing frame.}
+
+\boxnote{A gauge-dependent pole remains}{The transformed RW metric generally has a simple radial pole and a double radial pole in a horizon-penetrating chart. Their coefficients are nonzero in both numerical solutions. The spectral fields are finite. Analyses that need a smooth metric on the horizon must take this distinction into account.}
+
+\topic{Reading the package}
+\begin{tabularx}{\linewidth}{@{}P{31mm}Y@{}}
+\thd{Geometry}&\pg{02}--\pg{05}\quad Chart, transformed gauge, asymptotic weights and their theory dependence.\\
+\thd{Solvers}&\pg{06}--\pg{10}\quad Reflection, field equations, gauge constraints, Newton iteration and the separated reference.\\
+\thd{Checks}&\pg{11}--\pg{14}\quad Reconstruction, conditioning, ten residuals and a two-event curvature check including the anchor.\\
+\thd{Use}&\pg{15}--\pg{16}\quad Commands, extension points, limitations and references.
+\end{tabularx}
+\par
+\roundnote This is an implementation and regression report. Spin ladders, first-overtone tracking, resolution studies and curvature profiles remain separate experiments.
+
+\pagen{02}{Kerr geometry}{A common hyperboloidal chart}
+Use $G=c=M=1$, signature $(-+++)$ and $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Write $a$ for $a/M$, $p=r_+$, $q=r_-$, $d=p-q$ and $s=\sin\theta$. For $|a|<1$,
+\[
+ p,q=1\pm\sqrt{1-a^2},\quad \Delta=(r-p)(r-q),\quad
+ \Sigma=r^2+a^2\chi^2,\quad \chi=\cos\theta,\quad z_L=\frac{r-p}{r-q}.
+\]
+Use the same integration constants for all gauges and the reference. With Boyer--Lindquist (BL) labels $(t,r,\theta,\phi)$, set
+\begin{align*}
+ r_*&=r+2\log(r-q)+\frac{2p}{d}\log z_L,& J&=\frac{a}{d}\log z_L,\\
+ v&=t+r_*,& \xt&=\phi+J,\\
+ F&=2r+4\log r,& H&=F-r_*,\\
+ \tau&=v-F=t-H,& y&=p/r,\qquad u=1-y.
+\end{align*}
+Thus $r_*'=(r^2+a^2)/\Delta$ and $J'=a/\Delta$. Relative to the harmonic implementation's ingoing basis the slicing appears through the common phase
+\[
+ \pn=e^{-\ii\omega v+\ii m\xt+\ii\omega F}
+    =e^{-\ii\omega\tau+\ii m\xt}
+    =e^{-\ii\omega t+\ii m\phi}\,e^{\ii\omega H+\ii mJ}.
+\]
+The harmonic components are stored in the $v$ basis. The RW unknowns are built in the $\tau$ basis. Both times are Killing parameters with the same $\omega$.
+
+\topic{Causal character and compactification}
+In the ingoing basis the line element is
+\[
+ -\dd v^2+2\dd v\,\dd r-2as^2\dd r\,\dd\xt
+  +\Sigma\,\dd\theta^2+(r^2+a^2)s^2\dd\xt^2
+  +\frac{2r}{\Sigma}(\dd v-as^2\dd\xt)^2 .
+\]
+Set $b=F'=2+4/r$. The normal satisfies
+\[
+ \Sigma g^{\tau\tau}=a^2s^2-2b(r^2+a^2)+b^2\Delta
+ =a^2s^2-4b(2-a^2/r)<0.
+\]
+Indeed $r\ge p\ge1$, $b\ge2$ and $a^2<1$. The slices penetrate the future horizon and approach retarded time as $r\to\infty$ since $H-r_*=O(1/r)$.
+
+Substitute $\dd v=\dd\tau+b\,\dd r$. Then $g_{\tau r}=-1+O(r^{-2})$, $g_{rr}=O(r^{-2})$ and $g_{r\xt}=O(1)$ at infinity. In $(\tau,y,\theta,\xt)$ the conformal metric $r^{-2}g$ has finite components and determinant tending to $-s^2/p^2$. Its inverse $yy$ component is $p^2\Delta/(r^2\Sigma)$, which vanishes at $y=0$. The construction is regular away from the usual angular coordinate axes. The perturbation still needs a separate analysis.
+
+\pagen{03}{Gauge transformation}{The six RW functions after pullback}
+Let $\gamma_{AB}$ and $D_A$ be the metric and connection of the unit sphere. Set $k_A=s^2\delta_A^\phi$ and use the following coexact one-form for a scalar with azimuthal factor $e^{\ii m\phi}$.
+\[
+ X_\theta[P]=-\ii m P/s,\qquad X_\phi[P]=s\,\partial_\theta P,\qquad D^AX_A[P]=0 .
+\]
+The azimuthal derivative acts on the full Fourier factor. In formulas below all tensor entries are divided by the same $\pn$ at the same event. In particular any radial phase difference has already been absorbed in the BL amplitudes. With these conventions the prescription of \cit{1}, Eq. (8), becomes
+\[
+ h_{tt}=A,\quad h_{tr}=B,\quad h_{rr}=D,\quad h_{AB}=\Kn\gamma_{AB},
+ \quad h_{tA}=X_A[P],\quad h_{rA}=X_A[Q].
+\]
+In the paper's $\chi$ convention the six signed amplitudes here correspond to $-(h_1,\ldots,h_6)$ before radial rephasing. In particular $\dd\chi=-s\,\dd\theta$ changes the axial signs.
+
+\topic{A tensor transformation as well as a phase change}
+Put $\eta=H'$, $j=J'$ and $W=Q+\eta P$. The radial column of $\partial x_{\rm BL}/\partial x_\tau$ is $(\eta,1,0,-j)^T$, with the other three columns unchanged. Multiplication on both legs gives
+\begin{align*}
+ h'_{\tau\tau}&=A,& h'_{\tau A}&=X_A[P],& h'_{AB}&=\Kn\gamma_{AB},\\
+ B_\tau=h'_{\tau r}&=B+\eta A-jX_\phi[P],&
+ h'_{rA}&=X_A[W]-j\Kn k_A .
+\end{align*}
+\[
+ D_\tau=h'_{rr}=D+2\eta B+\eta^2 A-2j X_\phi[W]+j^2\Kn s^2.
+\]
+The independent functions are $A,B_\tau,D_\tau,\Kn,P,W$. To undo the map use $Q=W-\eta P$, $B=B_\tau-\eta A+jX_\phi[P]$ and
+\[
+ D=D_\tau-2\eta B_\tau+\eta^2 A+2jX_\phi[Q]-j^2\Kn s^2 .
+\]
+For the ingoing basis replace $\eta$ by $-r_*'$ in the forward map. For an actual compact coordinate index multiply each radial leg by $\dd r/\dd y=-p/y^2$. The code keeps $r$ legs when differentiating functions of $y$.
+
+\topic{Four gauge conditions}
+\[
+ (h'_{AB})^{\tf}=0,\qquad D^Ah'_{\tau A}=0,\qquad
+ D^Ah'_{rA}=-\ii m j\Kn .
+\]
+Only $h'_{\theta\xt}$ is identically zero among the ten entries. The angular diagonal entries are related. The $r\xt$ component acquires a trace contribution even for a purely polar BL perturbation. Imposing zero divergence directly on $h'_{rA}$ would define a different gauge for $am\Kn\ne0$. The solver retains the transformed prescription.
+
+\pagen{04}{Boundary conditions}{Radial weights for the transformed fields}
+\topic{Future horizon}
+The nonextremal ingoing branch has already supplied $\pn$. In BL the radial column shift has a simple pole. Starting with an ingoing field and transforming each covariant leg back to BL permits poles of at most the number of radial legs for a regular starting tensor. The original RW class admits this same envelope \cit{1,2}. Returning an arbitrary member to $\tau$ need not cancel those poles. In fact $D^Ah'_{rA}=-\ii ma\Kn/\Delta$ forces a singular term if $\Kn(p,\theta)\ne0$ and $ma\ne0$. A smooth change between $v$ and $\tau$ cannot eliminate it.
+
+For a direct check, take the values of the regular polynomials at $y=1$ and $\chi=1/4$. With the Newton normalization of \pg{09}, their Laurent data are
+\btab{lrrr}
+\thd{RW sector}&$|(r-p)B_\tau|_p$&$|(r-p)^2D_\tau|_p$&$|\Kn|_p$\\\midrule
+Polar-led&0.2821&0.4521&0.6314\\
+Axial-led&0.1523&0.2441&0.6714\\\bottomrule
+\etab
+These are extrapolated limits. They diagnose a singular gauge representative in the horizon-penetrating basis, with no inference of a physical curvature singularity.
+
+\topic{Future null infinity}
+Here is the power count for the radiative branch. Start with an outgoing representative having angular shear $O(r)$, $h_{\tau A}=O(1)$, $h_{rA}=o(1)$, $h_{\tau r}=o(1)$ and $h_{rr}=O(r^{-2})$. Assume inverse-radius expansions. To remove shear and the even mixed angular part, allow a gauge vector with $\xi^A=V^A/r+O(r^{-2})$, $\xi^r=rR+O(1)$ and $\xi^\tau=T+O(r^{-1})$. Use $+\Lie_\xi g$ and a dot for $\partial_\tau$. Then $\Kn=2r^2 R+O(r)$, $A=-2r\dot R+O(1)$ and $D_\tau=O(r^{-2})$. Since $g_{rA}=-ak_A+O(1/r)$, put $U_A=V_A-ak_A R$. The leading mixed terms are
+\[
+ h'_{\tau A}/r=\dot U_A-D_A R+O(r^{-1}),\qquad
+ h'_{rA}+j\Kn k_A=-U_A-D_A T+O(r^{-1}).
+\]
+Both leading one-forms must be coexact. Hence $D^2(\dot T+R)=0$. For $m\ne0$ this cancels the order-one term $-\dot T-R$ in $B_\tau$. These estimates motivate the following actual weights, also checked against the asymptotics of the earlier BL solutions.
+
+\boxnote{Implemented ansatz}{With $f_i$ finite on the compact radial interval, the six amplitudes are
+\[
+ (A,B_\tau,D_\tau,\Kn,P,W)=
+ \left(r f_0,\ \frac{f_1}{r-p},\ \frac{f_2}{(r-p)^2},\
+ r^2 f_3,\ r f_4,\ \frac{r}{r-p} f_5\right).
+\]
+This power count assumes the stated radiative class. Uniqueness of the gauge representative remains open.}
+
+
+\pagen{05}{Asymptotic design}{What a Fourier phase can encode}
+\topic{Connection with the original METRICS factor}
+Sections III A--C of \cit{2} derive a radial null coordinate at infinity, obtain the horizon logarithm both from Killing-horizon data and a wave equation, and peel a component-dependent product off each field. In units $M=1$, the nondispersive version can be written
+\[
+ A_i^{\rm old}=e^{\ii\omega c_1r}r^{\ii\omega c_{\log}+\rho_{\infty i}}
+ u^{-\ii\sigma-\rho_{Hi}},\qquad
+ \sigma=\frac{\omega-m\Omega_H}{2\kappa}.
+\]
+Here $c_1,c_{\log}$ come from $r_*^{\rm out}=c_1r+c_{\log}\log r+O(1)$. For a metric null characteristic, expand $\sqrt{g_{rr}/(-g_{tt})}$ in a radial asymptotic frame with negligible shift. For instance Eq. (36) of \cit{2} gives $c_1=1+\zeta H_3^{(0)}/2$ and $c_{\log}=2$ at its stated order. A change of radial normalization alone can change $c_1$.
+
+For Kerr, $c_1=1$, $c_{\log}=2$, $\kappa=d/(4p)$ and $\Omega_H=a/(2p)$. Exact cancellation gives
+\[
+ \frac{e^{\ii\omega r}r^{2\ii\omega}u^{-\ii\sigma}}
+ {e^{\ii\omega H+\ii mJ}}
+   =(1-q/r)^{2\ii\omega-\ii\sigma}.
+\]
+For fixed subextremal spin the right side is smooth and nonzero on the closed interval. It is implemented by \file{original_ratio}. Its exponent is frequency dependent. This identity relates scalar factors, while the tensor map on \pg{03} mixes the fields.
+
+\topic{Four separate checks for another theory}
+\begin{enumerate}
+\item A phase affine in $(\omega,m)$ with real radial coefficients defines candidate time and azimuth shifts. Horizon data fix $H\sim-\log(r-p)/(2\kappa)$ and $J\sim\Omega_H\log(r-p)/(2\kappa)$ for a common metric cone.
+\item The interior continuation must satisfy $g^{-1}(\dd\tau,\dd\tau)<0$ and reach the intended boundaries. Endpoint logarithms do not decide this inequality.
+\item Check the compactified background, the principal symbol of each channel and every weighted differential coefficient. The proof on \pg{02} uses the Kerr geometry.
+\item Determine the admitted branches, powers and possible logarithms of each perturbation in its gauge. The characteristic speeds may differ. A dispersive wave number $k_\infty=\sqrt{\omega^2-\mu^2}$ generally leaves an extra phase after any common slicing. Its sheet and its frequency derivative are then physical input.
+\end{enumerate}
+
+\file{asymptotics.py} provides powers and logarithmic derivative products. The optional \file{Factored} adapter on \pg{15} handles column-dependent residual factors. No modified field equations or massive-field spectra enter the package.
+
+\pagen{06}{Spectral basis}{A shared physical angular cutoff}
+Use $\chi=\cos\theta$, $z=2y-1$ and $m\ge2$. Each regular RW scalar has the expansion
+\[
+ f_i(y,\chi)=\sum_{j=0}^{N_y}\sum_{k\in I_i}
+  c_{jik}\,T_j(z)\,Y_{k0}(\chi),\quad
+ Y_{ks}=N_{ks}(1-\chi)^{(m+s)/2}(1+\chi)^{(m-s)/2}
+ P_k^{(m+s,m-s)}(\chi).
+\]
+On this page $s$ denotes spin weight. The normalization fixes $\int_{-1}^1Y_{ks}^2\,\dd\chi=1$. At $s=0$ these are associated Legendre functions up to a constant and phase. The scalar fields vanish as $\sin^m\theta$ at the axes. Taking $X_A$ differentiates a regular scalar into a regular sphere one-form. Apparent coordinate singularities in the differentiated formulas must be combined before taking axis limits.
+
+\topic{Equatorial reflection}
+Write the tensor reflection eigenvalue as $(-1)^\pi$ for $\pi=0,1$, including the sign change of each $\theta$ leg. Jacobi reflection gives $Y_{ks}(-\chi)=(-1)^kY_{k,-s}(\chi)$. The Hodge dual on the sphere reverses sign under reflection. Hence
+\[
+ I_{0,1,2,3}=\{\pi,\pi+2,\ldots\},\qquad
+ I_{4,5}=\{1-\pi,3-\pi,\ldots\},\qquad k\le N_\chi.
+\]
+The term $-j\Kn k_A$ transforms with the trace sector. At $a=0$ the polar-led choice is $\pi=(\ell-m)\bmod 2$, and the axial-led choice is its complement. For Kerr, both scalar and axial amplitudes can occur in either sector.
+
+For the harmonic tensor, divide out $d_i d_j$, where $d_i=(1,1,r,r\sin\theta)$, then use angular legs $(e_{\hat\theta}\pm\ii e_{\hat\phi})/\sqrt2$. Four spin-zero channels select $k\equiv\pi$. Two spin-one pairs and one spin-two pair use all $k$, combining opposite spins with relative factor $(-1)^{k+s+\pi}$ in the stored dyad. The same tensor functions test all ten RW equations. In both solvers the Jacobi normalization is
+\[
+ N_{ks}^2=\frac{(2k+2m+1) k!\,(k+2m)!}
+ {2^{2m+1}(k+m+s)!\,(k+m-s)!}.
+\]
+
+\btab{lrrr}
+\thd{Representation}&\thd{Cutoff map}&\thd{Columns per radius}&\thd{Rows per radius}\\\midrule
+RW potentials&$N=N_y$, $2K=N_\chi+1$&$6K$&$10K$\\
+Harmonic tensor&$N=N_y$, $2K=N_\chi+1$&$10K$&$10K$\\\bottomrule
+\etab
+The common interface requires positive odd $N_\chi$. Both spaces have the same $\ell_{\max}=m+N_\chi$ for their expanded unknowns. Products with background coefficients or the gauge map can generate higher multipoles in reconstructed components. The two trial spaces have different dimensions. Angular quadrature order $Q$ is a separate parameter.
+
+\pagen{07}{Unreduced Einstein equations}{Local differential blocks and projection}
+Compute $\Gamma^\alpha{}_{\beta\gamma}$ and its derivatives from analytic jets of the ingoing Kerr metric. Set $J^\mu{}_i=\partial x_v^\mu/\partial x_\tau^i$ on this page. The time entry of its radial column is $F'$. With $K=J^{-1}$,
+\[
+ \Gamma'{}^i{}_{jk}=K^i{}_\mu
+  \left(\Gamma^\mu{}_{\nu\rho}J^\nu{}_jJ^\rho{}_k+\partial_jJ^\mu{}_k\right).
+\]
+Differentiating this expression includes $F'''$. All subsequent assembly uses the $\tau$ basis. In \file{einstein.py} let $A_a h$ denote $-\Gamma^e{}_{ai}h_{ej}-\Gamma^e{}_{aj}h_{ie}$ packed on the ten symmetric pairs. Define
+\begin{align*}
+ T_{ab}h={}&h_{,ab}+A_a h_{,b}+A_b h_{,a}-\Gamma^c{}_{ab}h_{,c}\\
+ &+(\partial_a A_b+A_a A_b-\Gamma^c{}_{ab}A_c)h.
+\end{align*}
+This is $\nabla_a\nabla_b h$, with the order of derivatives retained. The Palatini identity on the vacuum background yields
+\begin{align*}
+ 2\,\delta R_{ij}&=g^{cd}\big[(T_{ci}h)_{jd}+(T_{cj}h)_{id}
+                         -(T_{cd}h)_{ij}-(T_{ji}h)_{cd}\big],\\
+ \delta G_{ij}&=\delta R_{ij}-\tfrac12 g_{ij}g^{ab}\delta R_{ab}.
+\end{align*}
+Only the coefficient of ordinary second partial derivatives can be symmetrized freely. No harmonic condition is used. The construction differentiates only the small background expressions symbolically. NumPy contracts all perturbation indices at the quadrature points.
+
+\topic{Regularization and numerical assembly}
+Insert $\partial_\tau=-\ii\omega$, $\partial_{\xt}=\ii m$. Evaluate the weighted angular templates of \pg{03}--\pg{06} with their $r,\theta$ jets. The two angular derivatives of $X_\phi$ require the third scalar derivative, obtained by differentiating the associated Legendre equation. The chain rule uses $y'=-y/r$ and $y''=2y/r^2$.
+
+Each residual is multiplied by $u^4/(r\,d_i d_j)$ after removing $\pn$. At $p$, regular background coefficients and at most two derivatives of $(r-p)^{-2}$ give at worst a fourth-order pole. At infinity the scaled components grow at most as $r$, the frame connection is bounded and $r$ derivatives of compact polynomials are bounded. These estimates give finite coefficient limits off the axes. The row factor can vanish at the ends. It does not furnish an invertible boundary equation there.
+
+Project with the complex Frobenius inner product and Gauss--Legendre quadrature in $\chi$ (off-diagonal multiplicity two). At each of $N_y+1$ interior Chebyshev roots use barycentric $D_y,D_y^2$. The projected rows act on nodal radial values with modal angles. The unprojected equations are checked separately on \pg{13}.
+
+\pagen{08}{Harmonic gauge}{Constraints and the reduced spectrum}
+The regression solver works with the ten components of $h$, in ingoing Kerr coordinates. Write $\bg$ for the background, $\bgn$ for its connection and $h=\bg^{\mu\nu}h_{\mu\nu}$ when no indices are displayed. Define
+\[
+ (\Dx h)_\nu=C_\nu[h]=\bgn^\mu h_{\mu\nu}-\tfrac12\bgn_\nu h,\qquad
+ (\LL h)_{\mu\nu}=\bx h_{\mu\nu}+2\bar R_{\mu\alpha\nu\beta}h^{\alpha\beta}.
+\]
+The perturbative harmonic condition is $C_\nu[h]=0$. It requires no harmonic coordinate condition on the background. The representation is $h_{ij}=\pn\,d_i d_j H_{ij}/r$ with no sum. The wave operator is scaled by $\Sigma$ and projected on the tensor harmonics of \pg{06}. The original kernel cancels growing scalar radial terms algebraically before floating-point evaluation. In the scaled basis let $L_{ai}=\partial_a\log d_i$ and $A_{ai}{}^j=L_{ai}\delta_i{}^j-\Gamma^j{}_{ai}d_j/d_i$. Lift its action to both tensor legs. Before conjugation by $e^{\ii\omega F}/r$ the first-derivative correction to the scalar wave operator is $2 g^{ab} A_a^{(2)}\partial_b$. The algebraic terms come from $\nabla^2$ acting on the basis and the Riemann contraction.
+
+\topic{An operator identity and its domain}
+In vacuum, commuting covariant derivatives gives
+\[
+ \delta R_{\mu\nu}=-\tfrac12(\LL h)_{\mu\nu}+\bgn_{(\mu}C_{\nu)} .
+\]
+Trace reverse, take the background divergence and use $\bgn^\mu\delta G_{\mu\nu}=0$. The divergence of the trace-reversed symmetric derivative is
+$\tfrac12(\bx C_\nu+\bar R_\nu{}^\alpha C_\alpha)$. Consequently
+\[
+ \Dx\LL=\mathcal V\Dx,\qquad
+ (\mathcal V C)_\nu=\bx C_\nu\quad\text{on Ricci-flat Kerr}.
+\]
+This is a continuum identity on unweighted tensors. The corresponding identity for scaled fields needs the appropriate conjugations. Finite projections generally do not commute with the constraint operator.
+
+If $\LL h=0$, the constraint is a homogeneous covector wave. Conclude $C=0$ only if $\Dx$ maps the tensor domain into the specified ingoing/outgoing covector domain and $\ker\mathcal V(\omega)$ in that domain is trivial. Differentiation can change powers at either end. Coincident eigenvalues or nearly singular vector operators undermine an argument based solely on frequency separation.
+
+\topic{Two independent failure modes}
+A constraint-violating reduced solution can carry $C\ne0$. A residual transformation $h\mapsto h+2\bgn_{(\mu}\xi_{\nu)}$ changes $C$ by $\mathcal V\xi$. Thus an admissible covector wave can also produce a pure gauge solution with $C=0$ and $\delta G=0$. Test the four constraints, all ten Einstein components and radiative curvature. Nonzero radiative curvature excludes a purely gauge representative in this setting, but cannot rule out gauge admixture. At degeneracy, examine the null space and its curvature map. No new vector spectrum was computed.
+
+
+\pagen{09}{Eigenvalue iteration}{The rectangular Newton problem}
+\topic{Local polynomial pencil}
+For either GR solver write $x_i$ for the angular coefficients at radial node $i$. With nodal differentiation,
+\[
+ [\Dx(\omega)x]_i=A_i(\omega)x_i+
+ B_i(\omega)\sum_j(D_y)_{ij}x_j+C_i\sum_j(D_y^2)_{ij}x_j ,
+\]
+\[
+ A=A_0+\omega A_1+\omega^2 A_2,\qquad B=B_0+\omega B_1 .
+\]
+The second-order field equations and frequency-independent templates imply this polynomial degree. The two Killing derivatives contribute at most two powers of $\omega$ and the first radial derivative leaves at most one. The harmonic $C$ block is scalar times the identity. In RW all three blocks are rectangular. Evaluations at $0,1,-1$ extract the polynomial coefficients by symmetric sums and differences. A complex test frequency checks this interpolation before angular projection.
+
+\topic{Startup, pinning and updates}
+For a cold RW solve at $\omega_0$, pin a single angular coefficient at the radial node nearest $y=1/2$. Use the $k=\ell-m$ coefficient of $f_0$ for polar-led and $f_4$ for axial-led startup. Set it to one and solve the rectangular system for the other entries in weighted least squares. Alternatively lift a supplied eigenfunction. Normalize the resulting $x$ by its largest complex entry and keep that entry $x_b=1$ fixed.
+
+Take $W_{ii}=1/\max_j|\Dx_{ij}(\omega_0)|$ with a small floor in the denominator. Freeze $W$ throughout the RW solve. Replace column $b$ of $\Dx$ by $\partial_\omega\Dx\,x$ to form $J_b$, then solve
+\[
+ \min_z\nrm{W J_b S z+W\Dx x}_2,\qquad
+ S_{jj}=1/\nrm{(WJ_b)_{:j}}_2 .
+\]
+The $b$ entry of $S z$ is $\delta\omega$ and the other entries give $\delta x$. Use LAPACK \file{gelsy} with rank threshold $10^{-13}$ for the benchmark. All rows remain present despite the continuum Bianchi relations. A loss of column rank raises an exception. An optional SVD of the final scaled $J_b$ checks conditioning. The singular values pertain to this normalization and scaling.
+
+The harmonic solver retains its square, row-equilibrated bordered LU iteration. Its cold seed uses the $(2,2,k)$ dyad label. For both methods the interface checks
+\[
+ |\delta\omega|<\epsilon,\qquad
+ \nrm{\delta x}_\infty<\max(10^3\epsilon,5\times10^{-13})\max(1,\nrm{x}_\infty).
+\]
+\boxnote{Interpretation}{A small step may occur at a least-squares stationary point with finite residual. Inspect the defect, independent field equations, physical radiation and branch label before accepting a mode.}
+
+\pagen{10}{Separated reference}{A continued fraction with inversion}
+The reference solver receives its own frequency guess. It uses the spin $s=-2$ angular equation with $c=a\omega$ and separation constant $A$. In the normalized basis on \pg{06} its matrix is
+\[
+ \mathrm{diag}\,[L(L+1)-s(s+1)]+2scX-c^2Y,\quad
+ X_{ij}=\langle i|\chi|j\rangle,\quad Y_{ij}=\langle i|\chi^2|j\rangle .
+\]
+Here $L=m,\ldots,m+N_A-1$. Compute $X,Y$ with Jacobi quadrature. Follow the angular eigenvector from $c=0$ to $c$ by maximum overlap. This local selection can fail near an angular degeneracy. Define $\lambda=A+c^2-2mc$, $\mathcal K_r=(r^2+a^2)\omega-am$. The radial equation is
+\[
+ \Delta^{-s}(\Delta^{s+1}R')'+
+ \left[\frac{\mathcal K_r^2-2\ii s(r-1)\mathcal K_r}{\Delta}
+       +4\ii s\omega r-\lambda\right]R=0 .
+\]
+Following the series construction of \cit{3}, set $z=z_L$, $\beta=-1-2s+2\ii\omega$, $g=-s-\ii\sigma$ and $R=e^{\ii\omega r}(r-q)^\beta z^g U(z)$. Then
+\[
+ z(1-z)^2 U''+(b_0+b_1z+b_2z^2)U'+(c_0+c_1z)U=0,
+\]
+where primes now mean $z$ derivatives. Write $D=(s+1)(1-z^2)-2z(1-z)$ and $L_f=\ii\omega d/(1-z)^2+\beta/(1-z)+g/z$. The coefficient polynomials are
+\[
+ B=D+2z(1-z)^2L_f,\quad
+ C=z(1-z)^2(L_f^2+L_f')+D L_f+V(r(z)),
+\]
+with $V$ the radial square bracket above. The code evaluates the linear $C$ at $1/4$ and $1/2$ to obtain its coefficients without endpoint cancellation.
+
+\topic{Inversion at a chosen recurrence row}
+For $U=\sum_j a_j z^j$, $u_j a_{j+1}+v_j a_j+l_j a_{j-1}=0$ with
+\[
+ u_j=(j+1)(j+b_0),\quad v_j=-2j(j-1)+jb_1+c_0,\quad
+ l_j=(j-1)(j-2+b_2)+c_1.
+\]
+Set $\rho_{N_R+1}=0$ and recurse backwards with $\rho_j=-l_j/(v_j+u_j\rho_{j+1})$. Starting at $L_0=v_0$, eliminate from the left by $L_j=v_j-l_j u_{j-1}/L_{j-1}$. At inversion index $b$, solve the complex equation
+\[
+ F_b(\omega)=L_b+u_b\rho_{b+1}=0 .
+\]
+Use $a_0=1$ and ratios $-L_{j-1}/u_{j-1}$ through $j=b$, then $\rho_j$. The default $b=n$ supports inversion at the first overtone. Different inversions can converge to the same root. No overtone identification follows from the inversion alone.
+
+\pagen{11}{Metric and curvature}{Reconstructing an exterior event}
+\topic{Analytic jets}
+Evaluate Chebyshev series and two differentiated series at $z=2p/r-1$. Include $z'=-2p/r^2$, $z''=4p/r^3$, each weight derivative, both angular derivatives and the Killing phases. In the ingoing harmonic kernel the logarithmic derivative of $e^{\ii\omega F}/r$ is $\ii\omega F'-1/r$. The RW kernel differentiates the full $\tau$ templates. The output order is $(h_{ij},h_{ij,a},h_{ij,ab})$ with derivative axes stored first.
+
+For a source-to-target Jacobian $J=\partial x_{\rm source}/\partial x_{\rm target}$ and a matrix $h$, put $h_a^*=J^\mu{}_a\,\partial_\mu h$ and
+$h_{ab}^*=J^\mu{}_aJ^\nu{}_b\partial_{\mu\nu}h+(\partial_b J^\mu{}_a)\partial_\mu h$.
+Then differentiate $J^T h J$ by the product rule. Both $J_{,r}$ and $J_{,rr}$ are required. For example,
+\[
+ (J^ThJ)_{,rr}=J^T h^*_{rr}J+2J_{,r}^T h^*_r J+2J^T h^*_r J_{,r}
+  +J_{,rr}^T h J+J^T hJ_{,rr}+2J_{,r}^T hJ_{,r}.
+\]
+In \file{jets}, \file{physical=False} divides every jet by $\pn$ \emph{after} differentiation. For raw BL amplitudes set \file{physical=True} and give BL event times and azimuths even if the tensor basis is ingoing.
+
+\topic{All-down curvature and Kinnersley convention}
+Vary $R_{abcd}$ directly using ordinary second partials and products of first-kind connections. On vacuum the Ricci terms in the Weyl decomposition drop out under the null projection. The background is type D with a principal tetrad, so the first-order tetrad variations do not contribute to the extreme scalar. In BL let $b_r=r-\ii a\chi$. Use
+\[
+ n^\mu=\frac{(r^2+a^2,-\Delta,0,a)}{2\Sigma},\qquad
+ \bar m^\mu=\frac{(-\ii a\sin\theta,0,1,-\ii/\sin\theta)}{\sqrt2\,b_r}.
+\]
+In ingoing coordinates only $n^r$ survives and $\bar m$ is unchanged. Our sign convention and the reference conversion are
+\[
+ \delta\psi_4=-\delta R_{abcd} n^a\bar m^b n^c\bar m^d,\quad
+ \psi=b_r^4\delta\psi_4,\qquad
+ \frac{\psi}{\pn\,r^3(\Delta/r^2)^2}=(1-q/r)^{-1+4\ii\omega}U(z_L)S(\chi).
+\]
+Here $S$ is the spin-weighted angular function of the separated problem. In the ingoing calculation $n^v=n^{\xt}=0$ follows from the exact cancellation of $r_*' n^r$ and $J'n^r$ against the BL Killing components.
+
+The last equality is for a separated solution up to a single complex scale. Compare the same physical or regularized quantity on both sides. For the Fig. 11 convention of \cit{1}, divide the restored $\psi$ for \emph{each} solution by its own value at $(t,r,\chi,\phi)=(0,3,0,0)$.
+
+\pagen{12}{Numerical benchmark}{Two independent RW roots at high spin}
+The only new metric solves use $a=0.95$, $(n,\ell,m)=(0,2,2)$, $(N_y,N_\chi)=(32,15)$, $K=8$, $Q=26$, $33$ radial nodes and complex double precision. Each RW matrix is $2640\times1584$. Each harmonic matrix is $2640\times2640$. The harmonic states are the unchanged archived \file{N32K8} checkpoints. Their two reloaded relative pencil defects are $2.05\times10^{-13}$ and $2.22\times10^{-13}$ in the baseline max norm.
+
+\topic{Newton records}
+Use $\omega_0=0.746-0.053\ii$, $\epsilon=2\times10^{-12}$ and at most seven iterations. The fixed-frequency problems had rank 1583. The initial pins were 768 and 800, respectively, in zero-based radial-major ordering. The subsequent largest entry was 832 for both. Each bordered step had rank 1584. In the last column $f$ is the pre-update equation vector.
+
+\btab{lrrrrr}
+\thd{Step}&$\Rea\omega$&$\Ima\omega$&$|\delta\omega|$&$\nrm{\delta x}_\infty$&$\nrm{W f}_\infty$\\\midrule
+P1&0.74631488174&$-0.05315245868$&$3.50\times10^{-4}$&$6.34\times10^{-3}$&$4.42\times10^{-8}$\\
+P2&0.74632000425&$-0.05314902029$&$6.17\times10^{-6}$&$7.36\times10^{-5}$&$9.13\times10^{-7}$\\
+P3&0.74632000261&$-0.05314901745$&$3.28\times10^{-9}$&$5.56\times10^{-8}$&$1.34\times10^{-9}$\\
+P4&0.74632000261&$-0.05314901745$&$2.30\times10^{-13}$&$4.59\times10^{-12}$&$1.34\times10^{-9}$\\\midrule
+A1&0.74631511349&$-0.05315250043$&$3.50\times10^{-4}$&$5.24\times10^{-3}$&$2.15\times10^{-7}$\\
+A2&0.74632000226&$-0.05314901171$&$6.01\times10^{-6}$&$5.98\times10^{-5}$&$6.29\times10^{-7}$\\
+A3&0.74632000125&$-0.05314901186$&$1.02\times10^{-9}$&$1.14\times10^{-8}$&$3.66\times10^{-9}$\\
+A4&0.74632000125&$-0.05314901186$&$1.74\times10^{-14}$&$2.98\times10^{-13}$&$3.66\times10^{-9}$\\\bottomrule
+\etab
+The scaled Jacobian singular values for P and A span $[3.6425\times10^{-6},7.0967]$ and $[1.4744\times10^{-5},6.9764]$. The condition numbers were $1.9483\times10^6$ and $4.7316\times10^5$. The final weighted defects were $1.3362\times10^{-9}$ and $3.6560\times10^{-9}$.
+
+\topic{Comparison at fixed physical cutoffs}
+The independent reference used the same rounded guess, $N_A=18$, $N_R=400$ and inversion zero. Its final $|F_0|$ was $4.99\times10^{-15}$. Below $e_R,e_I$ divide the absolute difference of each part by the magnitude of the corresponding comparison part.
+\btab{llrrr}
+\thd{RW}&\thd{Comparison}&$|\Delta\omega|$&$e_R$&$e_I$\\\midrule
+P&Teukolsky&$1.018\times10^{-8}$&$5.215\times10^{-9}$&$1.770\times10^{-7}$\\
+A&Teukolsky&$4.580\times10^{-9}$&$3.393\times10^{-9}$&$7.179\times10^{-8}$\\
+P&Harmonic P&$8.147\times10^{-9}$&$6.359\times10^{-9}$&$1.246\times10^{-7}$\\
+A&Harmonic A&$4.609\times10^{-9}$&$3.583\times10^{-9}$&$7.063\times10^{-8}$\\\bottomrule
+\etab
+
+
+\pagen{13}{Independent diagnostics}{Ten off-grid Einstein residuals}
+For each solution evaluate $38\times31$ independent Gauss--Legendre points in $0.01<y<0.99$, $-1<\chi<1$. No Einstein residual is divided by the projected row weight or a Newton Jacobian norm. Vary the all-down Riemann tensor in the ingoing chart with the reconstructed derivatives, then compute
+\[
+ \delta R_{bd}=g^{ac}\delta R_{abcd}-h^{ac}\bar R_{abcd},\qquad
+ C_i=g_{ia}g^{bc}\delta\Gamma^a{}_{bc}.
+\]
+This path shares the background and spectral templates with assembly. The field-equation calculation and evaluation points are independent. Introduce
+$\widehat h_{ij}=h_{ij}/(\pn d_i d_j)$, $\widehat E_{ij}=\delta G_{ij}/(\pn d_i d_j)$ and $\widehat C_i=C_i/(\pn d_i)$. With quadrature weights $w_\alpha$ for $\dd y\,\dd\chi$,
+\[
+ \nrm{A}_W^2=\sum_\alpha w_\alpha\sum_{ij}|A_{ij}(\alpha)|^2,\qquad
+ \epsilon_G=\frac{\nrm{\widehat E}_W}{\nrm{\widehat h}_W},\qquad
+ e_{ij}=\frac{\nrm{\widehat E_{ij}}_W}{\nrm{\widehat h}_W}.
+\]
+The full norm counts off-diagonals twice. The table gives $10^6 e_{ij}$, indexed by $(v,r,\theta,\xt)=(0,1,2,3)$.
+\btab{lrrrr}
+\thd{Pair}&\thd{RW P}&\thd{RW A}&\thd{Harmonic P}&\thd{Harmonic A}\\\midrule
+$00$&0.05627&0.1856&0.3316&0.2461\\
+$01$&0.2622&1.146&0.3232&0.6013\\
+$02$&0.08442&0.04244&0.3054&0.1570\\
+$03$&0.1064&0.4697&0.5240&0.7252\\
+$11$&2.271&7.629&0.3577&0.1916\\
+$12$&2.689&1.288&0.2362&0.3778\\
+$13$&1.016&2.444&0.4876&0.9693\\
+$22$&0.6844&0.2927&0.5459&0.3102\\
+$23$&0.1866&0.2537&0.1904&0.2177\\
+$33$&0.2938&1.279&1.166&1.328\\\midrule
+$10^6\epsilon_G$&4.742&8.856&1.871&2.458\\\bottomrule
+\etab
+
+\topic{Where the residual is largest}
+The maximum sampled $\nrm{\widehat E}_F/\nrm{\widehat h}_F$ is $1.355\times10^{-3}$ at $(y,\chi)\simeq(0.9850,-0.9971)$ for RW P and $1.399\times10^{-3}$ at $(0.9536,0.9971)$ for RW A. Restricting both sums to $0.1\le y\le0.9$ gives $\epsilon_G=1.716\times10^{-6}$ and $1.857\times10^{-5}$. Singular gauge terms affect the global denominator. These frame norms are coordinate and domain dependent.
+
+The harmonic values of $\nrm{\widehat C}_W/\nrm{\widehat h}_W$ are $5.732\times10^{-8}$ and $6.145\times10^{-8}$. The RW equations do not impose $C=0$. The CSV retains the harmonic constraint components individually.
+
+\pagen{14}{Reconstruction check}{What the benchmark establishes}
+\topic{Physical curvature at one test event}
+The normalization event is $A=(0,3,0,0)$ and the test event is $B=(0,4,1/4,0)$, in $(t,r,\chi,\phi)$ order. Let $Z=\psi(B)/\psi(A)$. The separated reference gives
+\[
+ Z_{\rm CF}=1.657509197681+5.286828019209\,\ii .
+\]
+All anchors are nonzero. The table uses the ingoing contraction after restoring the BL event phase. The last column compares the independently scaled complex values.
+\btab{lrrr}
+\thd{Solution}&$\Rea Z$&$\Ima Z$&$|Z/Z_{\rm CF}-1|$\\\midrule
+RW P&1.6575097931&5.2868287903&$1.76\times10^{-7}$\\
+RW A&1.6575091762&5.2868278941&$2.29\times10^{-8}$\\
+Harmonic P&1.6575091843&5.2868280035&$3.73\times10^{-9}$\\
+Harmonic A&1.6575091992&5.2868280193&$2.76\times10^{-10}$\\\bottomrule
+\etab
+At the same test event switching the reconstruction and the tetrad to BL changes $Z$ by at most $4.0\times10^{-15}$ in absolute value. These two chart evaluations are related by the same Jacobian. The separate Teukolsky series supplies the independent physical comparison. One event cannot constrain a radial or angular mismatch. No profile or figure was generated.
+
+\topic{Checks independent of eigenvalue agreement}
+\begin{itemize}
+\item Arbitrary complex amplitude jets were inserted into both the covariant Hessian operator and the varied all-down Riemann calculation. After transformation to $\tau$, the maximum $\lvert E_{\rm check}-E_{\rm op}\rvert/\max(1,\lvert E_{\rm op}\rvert)$ over tested entries was $1.57\times10^{-14}$ using ingoing coordinates and $8.60\times10^{-14}$ using BL.
+\item The tests verify the BL and transformed mixed gauge conditions, trace-only angular block, finite differences of physical BL jets, tensor round trips, angular Gram matrix, pencil interpolation, factor product rule, checkpoint transfer and reloaded operator defects.
+\item The first inversion is tested by a recurrence identity away from a root. A synthetic system tests the rectangular update independently of the Kerr spectrum. The archived harmonic kernels and both inputs are checked against baseline hashes.
+\end{itemize}
+
+\boxnote{Scope of the result}{The two independent RW solves pass a limited operational check at one spin, one mode and one truncation. The nonzero radiation, ten residuals and independent reference support the intended gravitational identification. No comparison of achievable precision, computational efficiency or global branch completeness follows from this evidence.}
+
+\pagen{15}{Software}{Running and extending the package}
+Use the extracted package root. The tested runtime was CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0 and mpmath 1.3.0. The four Python dependencies are specified in \file{requirements.txt}. For direct use, install them in a virtual environment and run the following commands there.
+\begingroup\small
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m metrics check validation/rw0.npz
+python -m metrics point validation/rw1.npz --r 4 --x 0.25
+python -m metrics solve examples/rw_polar.json work/polar.npz
+\end{verbatim}
+\endgroup
+Only the last command requests a new eigenpair. The examples also include the other RW sector, two harmonic configurations and the reference. The command \file{sh reproduce.sh replica} performs both RW solves and the reference, then uses the archived harmonic inputs. Choose a fresh directory. The optional \file{--blocks} flag to \file{solve} writes coefficient arrays and differentiation matrices.
+
+\topic{Module boundaries}
+\begin{tabularx}{\linewidth}{@{}P{44mm}Y@{}}
+\file{kerr}, \file{coordinates}&Ingoing and BL metric jets, change of chart, $y$, phase, $\tau$ geometry and pullback of differentiated tensors.\\
+\file{harmonic}, \file{rw}&Independent trial tensors, common angular and radial routines, independent square and rectangular systems.\\
+\file{einstein}, \file{variation}&Local covariant Hessian coefficients and independent Riemann variation.\\
+\file{asymptotics}, \file{pencil}&Component weights and residual radial factors.\\
+\file{newton}, \file{solver}&Rectangular least squares, harmonic LU dispatch, configuration, export and checkpoint transfer.\\
+\file{continuation}&First-step reuse, secant prediction and optional branch rejection callback.\\
+\file{fields}, \file{diagnostics}&Metric jets, tetrad projection, point normalization and off-grid norms.\\
+\file{teukolsky}&Independent series and continued fraction, with no use of the metric operators.
+\end{tabularx}
+
+\topic{Frequency-dependent extensions}
+The low-level \file{Factored} adapter acts on rectangular local blocks. For a diagonal column factor $f(y,\omega)$, its transformed blocks are
+\[
+ A_f=Af+B f_y+C f_{yy},\qquad B_f=Bf+2C f_y,\qquad C_f=Cf .
+\]
+The callback supplies these three factor jets and their frequency derivatives. The Newton derivative follows by the product rule. The common iteration consumes a matrix, its action and a derivative action, with no prescribed Kerr phase. A new model must also supply its geometry, characteristic analysis, boundary spaces, field equations and matching reconstruction.
+
+\pagen{16}{Limits and sources}{Independent experiments and provenance}
+\topic{Where further tests are needed}
+\begin{itemize}
+\item The present domain is subextremal Kerr, $m\ge2$, $\ell\ge m$, and positive odd $N_\chi$. The $m=0,1$ tensor bases need special low multipoles. The public interface rejects unsupported inputs. At extremality the horizon analysis changes.
+\item For a new spin or resolution, interpolate the regular fields at fixed $y$, copy matching angular labels and solve again. This is a seed transfer. Check mode continuity, independent residuals and the curvature response. A change of overtone label by itself does not retarget a metric solve.
+\item Only the $022$ reference root and the two RW roots at $a=0.95$ were computed in this phase. Tracking $122$, other modes, high-spin continuation with the new gauge, precision dependence and systematic convergence remain unvalidated here.
+\item A regular polynomial remainder is a numerical boundary prescription. For damped complex frequencies an unwanted branch can be exponentially small at an irregular endpoint. Smoothness alone does not prove the outgoing analytic continuation. See \cit{4} for the role of function spaces. The independent minimal series is a useful branch check.
+\item Near the axes and the horizon the numerical evaluation can suffer from cancellation. Full metric and curvature evaluation excludes the endpoints. Use the regular polynomial amplitudes for endpoint limits. Large physical BL exponentials can overflow. A different asymptotic chart requires matching phase and derivative conventions.
+\end{itemize}
+
+\topic{Provenance}
+The supplied harmonic solver core was copied with a package-relative import. Its geometry file and the two benchmark checkpoints are byte-identical to the baseline. The old all-down Riemann and series kernels were adapted into the package. The transformed RW operator and rectangular solve are new. No external RW archive or frequency database is needed. The earlier project files remain separate. See \file{validation/baseline.json} for source digests and \file{METRICS_Guide.md} for experiment controls.
+
+\topic{References}
+\refrow{1}{A. K.-W. Chung, P. Wagle and N. Yunes, \arx{2312.08435}.}{Kerr METRICS in general relativity. See Sec. II for the RW ansatz and Fig. 11 for the physical Teukolsky variable.}
+\refrow{2}{A. K.-W. Chung and N. Yunes, \arx{2406.11986}.}{Asymptotic analysis in Secs. III A--C, particularly Eqs. (36), (41), (57), (84) and (85)--(91).}
+\refrow{3}{E. W. Leaver, \doi{10.1098/rspa.1985.0119}{Proc. R. Soc. Lond. A 402, 285 (1985)}.}{Series solutions and continued fractions for black-hole quasinormal modes.}
+\refrow{4}{D. Gajic and C. M. Warnick, \arx{2407.04098}.}{Quasinormal modes on Kerr spacetimes and the analytic domain of the spectral problem.}
+\end{document}
+

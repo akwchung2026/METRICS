@@ -1,0 +1,5 @@
+{
+  "gauge": "teukolsky", "a": 0.95, "n": 0, "ell": 2, "m": 2,
+  "guess": [0.746, -0.053], "N": 400, "count": 18, "inversion": 0,
+  "precision": "double", "tol": 2e-13, "residual_tol": 1e-10, "maxeval": 120
+}

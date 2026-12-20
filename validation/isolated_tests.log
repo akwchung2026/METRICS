@@ -1,0 +1,29 @@
+Isolated wheel import under Python -I from the virtual environment site-packages
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+2.3.5 1.17.0 1.14.0 1.3.0
+normalized psi (1.6575097931020963+5.286828790347547j)
+normalized psi (1.65750919921033+5.286828019299942j)
+normalized psi (1.6575091976811942+5.286828019208788j)
+test_baseline (test_package.Checkpoints.test_baseline) ... ok
+test_delivered_states (test_package.Checkpoints.test_delivered_states) ... ok
+test_inversion_identity (test_package.Discretization.test_inversion_identity) ... ok
+test_matrix_and_export (test_package.Discretization.test_matrix_and_export) ... ok
+test_newton_interface (test_package.Discretization.test_newton_interface) ... ok
+test_quadratic_before_projection (test_package.Discretization.test_quadratic_before_projection) ... ok
+test_residual_factors (test_package.Discretization.test_residual_factors) ... ok
+test_transfer_and_labels (test_package.Discretization.test_transfer_and_labels) ... ok
+test_angular_normalization (test_package.Geometry.test_angular_normalization) ... ok
+test_phase_and_normal (test_package.Geometry.test_phase_and_normal) ... ok
+test_ricci_against_riemann (test_package.Geometry.test_ricci_against_riemann) ... ok
+test_rw_gauge_and_derivatives (test_package.Geometry.test_rw_gauge_and_derivatives) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.264s
+
+OK
+harmonic 0 reloaded pencil defect 2.0451865710669701e-13
+harmonic 1 reloaded pencil defect 2.2163360177772594e-13
+rw 0 reloaded scaled defect 1.336166474143637e-09
+rw 1 reloaded scaled defect 3.655998810411678e-09
+ingoing tensor agreement 1.5668409631580952e-14
+bl tensor agreement 8.601767812136207e-14

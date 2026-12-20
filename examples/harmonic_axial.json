@@ -1,0 +1,23 @@
+{
+  "gauge": "harmonic",
+  "a": 0.95,
+  "guess": [
+    0.746,
+    -0.053
+  ],
+  "n": 0,
+  "ell": 2,
+  "m": 2,
+  "parity": "axial",
+  "Ny": 32,
+  "Nchi": 15,
+  "precision": "double",
+  "tol": 2e-12,
+  "maxit": 12,
+  "step": 0.01,
+  "kind": "gauss",
+  "Q": null,
+  "rcond": 1e-13,
+  "initial": null,
+  "svd": false
+}
